@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Game | Play</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Button submit styles */
+    .button-submit {
+      appearance: button;
+      background-color: #F1C40F;
+      border: solid transparent;
+      border-radius: 16px;
+      border-width: 0 0 4px;
+      box-sizing: border-box;
+      color: #000000;
+      cursor: pointer;
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: .8px;
+      line-height: 20px;
+      margin: 0;
+      outline: none;
+      overflow: visible;
+      padding: 13px 16px;
+      text-align: center;
+      text-transform: uppercase;
+      touch-action: manipulation;
+      transform: translateZ(0);
+      transition: filter .2s;
+      user-select: none;
+      -webkit-user-select: none;
+      vertical-align: middle;
+      white-space: nowrap;
+      width: auto;
+      position: relative;
+    }
+
+    .button-submit:after {
+      background-clip: padding-box;
+      background-color: #F39C12;
+      border: solid transparent;
+      border-radius: 16px;
+      border-width: 0 0 4px;
+      bottom: -4px;
+      content: "";
+      left: 0;
+      position: absolute;
+      right: 0;
+      top: 0;
+      z-index: -1;
+    }
+
+    .button-submit:main,
+    .button-submit:focus {
+      user-select: auto;
+    }
+
+    .button-submit:hover:not(:disabled) {
+      filter: brightness(1.1);
+      -webkit-filter: brightness(1.1);
+    }
+
+    .button-submit:disabled {
+      cursor: auto;
+    }
+
+    .button-submit:active {
+      border-width: 4px 0 0;
+      background: none;
+    }
+
+    .container { max-width: 900px; }
+    .game-wrap { display:flex; flex-direction:column; gap:18px; }
+    .bar { display:flex; justify-content:space-between; align-items:center; }
+    .pill { background: rgba(241,196,15,0.12); color: var(--gold); border: 1px solid rgba(241,196,15,0.35); padding: 8px 12px; border-radius: 999px; font-weight:700; }
+    .levels { display:flex; gap:8px; align-items:center; }
+    .levels label { display:flex; gap:6px; align-items:center; background: rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); padding:6px 10px; border-radius: 999px; font-size:13px; }
+    .board { display:grid; place-items:center; background: rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:20px; }
+    .board img { max-width: 100%; width: 560px; height: auto; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.35); background: #0a162c; }
+    .controls { display:flex; gap:10px; justify-content:center; flex-direction: column; align-items: center; }
+    .input-ans { width:120px; text-align:center; font-size:18px; }
+    /* Segmented time bar */
+    .loading-bar { width: 100%; max-width: 420px; background: rgba(255,255,255,0.08); padding: 3px; border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; box-shadow: 0 0 16px 0 rgba(241,196,15,0.18); margin: 0 12px; }
+    .loading-bar--progress { display:flex; justify-content:space-evenly; align-items:center; gap: 3px; }
+    .loading-bar--progress span { flex: 1 1 0; height: 10px; background: rgba(255,255,255,0.18); border-radius: 3px; transition: background 200ms linear, transform 200ms ease; }
+    .loading-bar--progress span.on { background: linear-gradient(180deg, var(--gold), var(--gold-600)); transform: translateZ(0); }
+    .loading-bar--progress span:first-of-type { border-top-left-radius: 6px; border-bottom-left-radius: 6px; }
+    .loading-bar--progress span:last-of-type { border-top-right-radius: 6px; border-bottom-right-radius: 6px; }
+    .time-text { text-align:center; color: var(--muted); font-weight: 700; letter-spacing: 0.5px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="bar" style="position:relative;">
+        <div class="brand" style="position:absolute; left:50%; transform: translateX(-50%);">
+          <div class="brand-title">HEART <span>GAME</span></div>
+        </div>
+      </div>
+      <div class="game-wrap">
+        <div class="bar" style="align-items:flex-start; gap:12px;">
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div>
+              <a class="button back-home-btn" href="home.html">Back to Home</a>
+            </div>
+            <div class="pill">Player: <span id="playerName">-</span></div>
+          </div>
+          <div style="margin-left:auto; display:flex; flex-direction:column; gap:8px; align-items:flex-end;">
+            <div class="pill">Score: <span id="score">0</span></div>
+            <div class="pill">Level: <span id="levelName">-</span></div>
+          </div>
+        </div>
+
+        <div class="loading-bar" aria-hidden="true" style="align-self:center;">
+          <div id="segTime" class="loading-bar--progress">
+            <span class="first"></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span class="last"></span>
+          </div>
+        </div>
+        <div id="timeText" class="time-text">0:00</div>
+
+        <div class="board">
+          <img id="puzzle" alt="Heart puzzle" />
+        </div>
+
+        <div class="controls">
+          <input id="answer" class="input input-ans" type="number" inputmode="numeric" min="0" max="9" placeholder="Answer" />
+          <button id="submitBtn" class="button-submit">Submit</button>
+        </div>
+        <div id="status" class="message" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="game.js"></script>
+  <!-- Place your small music file as bgm.mp3 in the project root or change the src below -->
+  <audio id="bgm" src="audio/m1.mp3.mp3" loop preload="auto" autoplay></audio>
+</body>
+</html>

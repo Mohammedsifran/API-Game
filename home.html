@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Game | Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Level Selection Buttons Styling */
+    .level-option {
+      position: relative;
+      cursor: pointer;
+      width: 160px;
+      text-align: center;
+    }
+    
+    .level-radio {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    
+    .level-btn {
+      display: inline-block;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 8px 20px;
+      border-radius: 50px;
+      transition: all 0.2s;
+      position: relative;
+      background-color: #0a192f; /* Navy blue */
+      color: #fff;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      text-align: center;
+      font-size: 0.9em;
+    }
+    
+    .level-btn::after {
+      content: "";
+      display: inline-block;
+      height: 100%;
+      width: 100%;
+      border-radius: 50px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: -1;
+      transition: all 0.4s;
+      background-color: #0a192f; /* Navy blue */
+    }
+    
+    .level-option:hover .level-btn {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+    
+    .level-option:active .level-btn {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+    }
+    
+    .level-option:hover .level-btn::after {
+      transform: scaleX(1.4) scaleY(1.6);
+      opacity: 0;
+    }
+    
+    .level-radio:checked + .level-btn {
+      background-color: #FFD700; /* Gold */
+      color: #0a192f; /* Navy blue text */
+      font-weight: 700;
+    }
+    
+    .level-radio:checked + .level-btn::after {
+      background-color: #FFD700; /* Gold */
+    }
+    
+    /* Animation for buttons */
+    @keyframes moveInBottom {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* Apply animation with staggered delays */
+    .level-option:nth-child(2) .level-btn {
+      animation: moveInBottom 0.5s ease-out 0.1s backwards;
+    }
+    .level-option:nth-child(3) .level-btn {
+      animation: moveInBottom 0.5s ease-out 0.2s backwards;
+    }
+    .level-option:nth-child(4) .level-btn {
+      animation: moveInBottom 0.5s ease-out 0.3s backwards;
+    }
+    
+    *, *:before, *:after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    .buttons {
+      margin: 20px 0;
+      text-align: center;
+    }
+    .blob-btn {
+      --primary: #0b1e3b;   /* Dark Navy from project */
+      --accent: #f1c40f;   /* Gold from project */
+      --accent-600: #d4ac0d; /* Darker gold for hover */
+      --text: #e6edf6;     /* Light text from project */
+      --borderW: 2px;      /* Border width */
+      
+      z-index: 1;
+      position: relative;
+      padding: 12px 30px;
+      margin: 0;
+      text-align: center;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: bold;
+      background-color: transparent;
+      outline: none;
+      border: none;
+      transition: color 0.5s;
+      cursor: pointer;
+      border-radius: 30px;
+      width: 100%;
+      min-width: 200px;
+      font-family: 'Inter', sans-serif;
+    }
+    .blob-btn::before {
+      content: "";
+      z-index: 1;
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      border: var(--borderW) solid var(--accent);
+      border-radius: 30px;
+      transition: border-color 0.3s ease;
+    }
+    
+    .blob-btn:hover::before {
+      border-color: var(--accent-600);
+    }
+    .blob-btn__inner {
+      z-index: -1;
+      overflow: hidden;
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 30px;
+      background: var(--primary);
+    }
+    .blob-btn__blobs {
+      position: relative;
+      display: block;
+      height: 100%;
+      filter: url('#goo');
+    }
+    .blob-btn__blob {
+      position: absolute;
+      top: 2px;
+      width: 25%;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 100%;
+      transform: translate3d(0, 150%, 0) scale(1.4);
+      transition: transform 0.45s;
+    }
+    .blob-btn__blob:nth-child(1) {
+      left: 0%;
+      transition-delay: 0s;
+    }
+    .blob-btn__blob:nth-child(2) {
+      left: 30%;
+      transition-delay: 0.08s;
+    }
+    .blob-btn__blob:nth-child(3) {
+      left: 60%;
+      transition-delay: 0.16s;
+    }
+    .blob-btn__blob:nth-child(4) {
+      left: 90%;
+      transition-delay: 0.24s;
+    }
+    .blob-btn:hover .blob-btn__blob {
+      transform: translateZ(0) scale(1.4);
+    }
+    .blob-btn:hover {
+      color: var(--primary);
+    }
+    .blob-btn:hover::after {
+      transition: all 0.3s;
+      left: 0;
+      top: 0;
+    }
+    .blob-btn::after {
+      content: "";
+      z-index: -2;
+      position: absolute;
+      left: 3px;
+      top: 3px;
+      width: 100%;
+      height: 100%;
+      transition: all 0.3s 0.2s;
+      border-radius: 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="header" style="display: flex; justify-content: center; align-items: center; margin-bottom: 20px; position: relative;">
+        <div class="brand">
+          <div class="brand-title">HEART <span>GAME</span></div>
+        </div>
+        <div style="position: absolute; right: 20px;">
+          <div class="background background--light">
+            <button class="logoutButton logoutButton--dark" id="logoutBtn">
+              <svg class="doorway" viewBox="0 0 100 100">
+                <path d="M93.4 86.3H58.6c-1.9 0-3.4-1.5-3.4-3.4V17.1c0-1.9 1.5-3.4 3.4-3.4h34.8c1.9 0 3.4 1.5 3.4 3.4v65.8c0 1.9-1.5 3.4-3.4 3.4z" />
+                <path class="bang" d="M40.5 43.7L26.6 31.4l-2.5 6.7zM41.9 50.4l-19.5-4-1.4 6.3zM40 57.4l-17.7 3.9 3.9 5.7z" />
+              </svg>
+              <svg class="figure" viewBox="0 0 100 100">
+                <circle cx="52.1" cy="32.4" r="6.4" />
+                <path d="M50.7 62.8c-1.2 2.5-3.6 5-7.2 4-3.2-.9-4.9-3.5-4-7.8.7-3.4 3.1-13.8 4.1-15.8 1.7-3.4 1.6-4.6 7-3.7 4.3.7 4.6 2.5 4.3 5.4-.4 3.7-2.8 15.1-4.2 17.9z" />
+                <g class="arm1">
+                  <path d="M55.5 56.5l-6-9.5c-1-1.5-.6-3.5.9-4.4 1.5-1 3.7-1.1 4.6.4l6.1 10c1 1.5.3 3.5-1.1 4.4-1.5.9-3.5.5-4.5-.9z" />
+                  <path class="wrist1" d="M69.4 59.9L58.1 58c-1.7-.3-2.9-1.9-2.6-3.7.3-1.7 1.9-2.9 3.7-2.6l11.4 1.9c1.7.3 2.9 1.9 2.6 3.7-.4 1.7-2 2.9-3.8 2.6z" />
+                </g>
+                <g class="arm2">
+                  <path d="M34.2 43.6L45 40.3c1.7-.6 3.5.3 4 2 .6 1.7-.3 4-2 4.5l-10.8 2.8c-1.7.6-3.5-.3-4-2-.6-1.6.3-3.4 2-4z" />
+                  <path class="wrist2" d="M27.1 56.2L32 45.7c.7-1.6 2.6-2.3 4.2-1.6 1.6.7 2.3 2.6 1.6 4.2L33 58.8c-.7 1.6-2.6 2.3-4.2 1.6-1.7-.7-2.4-2.6-1.7-4.2z" />
+                </g>
+                <g class="leg1">
+                  <path d="M52.1 73.2s-7-5.7-7.9-6.5c-.9-.9-1.2-3.5-.1-4.9 1.1-1.4 3.8-1.9 5.2-.9l7.9 7c1.4 1.1 1.7 3.5.7 4.9-1.1 1.4-4.4 1.5-5.8.4z" />
+                  <path class="calf1" d="M52.6 84.4l-1-12.8c-.1-1.9 1.5-3.6 3.5-3.7 2-.1 3.7 1.4 3.8 3.4l1 12.8c.1 1.9-1.5 3.6-3.5 3.7-2 0-3.7-1.5-3.8-3.4z" />
+                </g>
+                <g class="leg2">
+                  <path d="M37.8 72.7s1.3-10.2 1.6-11.4 2.4-2.8 4.1-2.6c1.7.2 3.6 2.3 3.4 4l-1.8 11.1c-.2 1.7-1.7 3.3-3.4 3.1-1.8-.2-4.1-2.4-3.9-4.2z" />
+                  <path class="calf2" d="M29.5 82.3l9.6-10.9c1.3-1.4 3.6-1.5 5.1-.1 1.5 1.4.4 4.9-.9 6.3l-8.5 9.6c-1.3 1.4-3.6 1.5-5.1.1-1.4-1.3-1.5-3.5-.2-5z" />
+                </g>
+              </svg>
+              <svg class="door" viewBox="0 0 100 100">
+                <path d="M93.4 86.3H58.6c-1.9 0-3.4-1.5-3.4-3.4V17.1c0-1.9 1.5-3.4 3.4-3.4h34.8c1.9 0 3.4 1.5 3.4 3.4v65.8c0 1.9-1.5 3.4-3.4 3.4z" />
+                <circle cx="66" cy="50" r="3.7" />
+              </svg>
+              <span class="button-text">Log Out</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <h2 id="welcome" style="margin:0 0 12px 0;">Welcome!</h2>
+      <div class="levels" style="margin: 15px 0; display: flex; flex-direction: column; align-items: center; gap: 10px;">
+        <span style="color: var(--muted); font-size: 14px; margin-bottom: 5px;">Select Level:</span>
+        
+        <label class="level-option">
+          <input type="radio" name="level" value="normal" class="level-radio" checked>
+          <span class="level-btn">Normal (30s)</span>
+        </label>
+        
+        <label class="level-option">
+          <input type="radio" name="level" value="medium" class="level-radio">
+          <span class="level-btn">Medium (20s)</span>
+        </label>
+        
+        <label class="level-option">
+          <input type="radio" name="level" value="hard" class="level-radio">
+          <span class="level-btn">Hard (10s)</span>
+        </label>
+      </div>
+      <div class="buttons" style="margin: 12px 0 16px 0; display:flex; gap:10px; justify-content:center; align-items:center;">
+        <button id="startGameBtn" class="blob-btn">
+          Start Game
+          <span class="blob-btn__inner">
+            <span class="blob-btn__blobs">
+              <span class="blob-btn__blob"></span>
+              <span class="blob-btn__blob"></span>
+              <span class="blob-btn__blob"></span>
+              <span class="blob-btn__blob"></span>
+            </span>
+          </span>
+        </button>
+      </div>
+
+      <h3 style="color: var(--gold); margin-top: 18px;">Leaderboard</h3>
+      <table class="table">
+        <thead>
+          <tr><th>Player</th><th>Score</th><th>Level</th></tr>
+        </thead>
+        <tbody id="lb">
+          <tr><td colspan="3" style="color: var(--muted);">No scores yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <svg xmlns="http://www.w3.org/2000/svg" version="1.1" style="position: absolute; width: 0; height: 0; overflow: hidden;">
+    <defs>
+      <filter id="goo">
+        <feGaussianBlur in="SourceGraphic" result="blur" stdDeviation="10"></feGaussianBlur>
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 21 -7" result="goo"></feColorMatrix>
+        <feBlend in2="goo" in="SourceGraphic" result="mix"></feBlend>
+      </filter>
+    </defs>
+  </svg>
+  <script src="auth.js"></script>
+  <script src="js/logout.js"></script>
+  <script>
+    const session = enforceAuth();
+    const welcome = document.getElementById('welcome');
+    const displayName = (u) => (typeof u === 'string' && u.includes('@')) ? u.split('@')[0] : u;
+    welcome.textContent = `Welcome, ${displayName(session.username)}!`;
+    const startBtn = document.getElementById('startGameBtn');
+    // Handle visual selected state for level buttons
+    const levelInputs = Array.from(document.querySelectorAll('input[name="level"]'));
+    const setSelected = () => {
+      document.querySelectorAll('.levels label').forEach(l => l.classList.remove('selected'));
+      const picked = document.querySelector('input[name="level"]:checked');
+      if (picked) picked.closest('label').classList.add('selected');
+    };
+    levelInputs.forEach(inp => inp.addEventListener('change', setSelected));
+    setSelected();
+    startBtn.addEventListener('click', () => {
+      const picked = document.querySelector('input[name="level"]:checked');
+      const level = picked ? picked.value : 'normal';
+      window.location.href = `game.html?level=${encodeURIComponent(level)}`;
+    });
+
+    // Populate leaderboard from backend
+    async function renderLeaderboard() {
+      const tbody = document.getElementById('lb');
+      try {
+        const rows = await fetchLeaderboard(10);
+        if (!rows || rows.length === 0) return; // keep default row
+        tbody.innerHTML = rows.map(r => `<tr><td>${r.username}</td><td>${r.score}</td><td>${r.level}</td></tr>`).join('');
+      } catch {}
+    }
+    renderLeaderboard();
+  </script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Game Transition Screen</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* Game background image with soft glows on top */
+      background:
+        radial-gradient(circle at 15% 20%, rgba(241, 196, 15, 0.30), transparent 60%),
+        radial-gradient(circle at 85% 80%, rgba(0, 0, 0, 0.55), transparent 65%),
+        url('image/back.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .screen {
+      text-align: center;
+      padding: 24px 32px;
+      border-radius: 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(6px);
+    }
+
+    .message {
+      font-size: 1.4rem;
+      max-width: 600px;
+      margin: 0 auto 24px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      position: relative;
+      animation: mentionPulse 1.8s ease-in-out infinite;
+    }
+
+    .message::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      border: 2px solid rgba(255, 255, 0, 0.0);
+      pointer-events: none;
+      animation: mentionRing 1.8s ease-out infinite;
+    }
+
+    @keyframes mentionPulse {
+      0%   { transform: scale(1);   box-shadow: 0 0 0 0 rgba(255, 255, 0, 0.4); }
+      50%  { transform: scale(1.02); box-shadow: 0 0 25px 0 rgba(255, 255, 0, 0.6); }
+      100% { transform: scale(1);   box-shadow: 0 0 0 0 rgba(255, 255, 0, 0.0); }
+    }
+
+    @keyframes mentionRing {
+      0%   { border-color: rgba(255, 255, 0, 0.7); transform: scale(1);   opacity: 1; }
+      100% { border-color: rgba(255, 255, 0, 0.0); transform: scale(1.25); opacity: 0; }
+    }
+
+    .loader {
+      width: 30px;
+      aspect-ratio: 1;
+      display: grid;
+      transform: translateY(100%);
+      margin: 0 auto;
+    }
+
+    .loader::before,
+    .loader::after {
+      content: "";
+      grid-area: 1/1;
+      border-radius: 50%;
+      transform-origin: bottom;
+      position: relative;
+    }
+
+    .loader::before {
+      background: radial-gradient(at 30% 30%, #0000, #000a) red;
+      transform: scaleY(0.65);
+      top: 0;
+      animation: l11-1 2s cubic-bezier(0, 400, 1, 400) infinite,
+                 l11-2 2s ease infinite;
+    }
+
+    .loader::after {
+      background: #ccc;
+      filter: blur(8px);
+      transform: scaleY(0.3) translate(0px, 0px);
+      left: 0;
+      animation: l11-3 2s cubic-bezier(0, 400, 1, 400) infinite;
+    }
+
+    @keyframes l11-1 {
+      100% { top: -0.2px; }
+    }
+
+    @keyframes l11-2 {
+      4%, 96% { transform: scaleY(1); }
+    }
+
+    @keyframes l11-3 {
+      100% { transform: scaleY(0.3) translate(0.1px, -0.1px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="screen">
+    <div class="message">
+      Quiz Game Loading...
+    </div>
+    <div class="loader"></div>
+  </div>
+
+  <script>
+    // Auto-redirect after 4 seconds from this transition screen to game2
+    setTimeout(function () {
+      window.location.href = "game2.html";
+    }, 4000);
+  </script>
+</body>
+</html>
